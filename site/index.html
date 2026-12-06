@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compila PTOF</title>
+<meta name="description" content="Il PTOF della scuola sul portale SIDI, compilato da Claude nel suo browser: la dirigente entra in SIDI e risponde alle domande, Claude compila, rilegge e pubblica solo dopo il suo «sì». In preparazione.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4f7a'/%3E%3Cpath d='M9 7h10l5 5v13H9z' fill='%23fff'/%3E%3Cpath d='M12 16h8M12 20h8' stroke='%231f4f7a' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #f6f7f9; --surface: #ffffff; --text: #1b1d21; --muted: #646a73; --line: #e0e3e8;
+    --accent: #1f4f7a; --accent-text: #ffffff; --accent-soft: #e5edf5; --chip: #eceef2; --focus: #2d6aa3;
+    --no: #b3412f; --wait: #9a6b12;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #15171a; --surface: #1d2024; --text: #eceef1; --muted: #a0a6ae; --line: #33373d;
+      --accent: #7fb0de; --accent-text: #0e1620; --accent-soft: #1b2530; --chip: #282c31; --focus: #9cc6ec;
+      --no: #e27a68; --wait: #e0b25a;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 620px; margin: 0 auto; padding: 56px 16px 64px; }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+  h1 { margin: 0 0 8px; font-size: clamp(30px, 7vw, 40px); line-height: 1.1; letter-spacing: -.02em; }
+  .lead { margin: 0; color: var(--muted); font-size: 18px; }
+
+  .lang { flex: none; display: flex; border: 1px solid var(--line); border-radius: 999px; padding: 2px; margin-top: 6px; }
+  .lang button {
+    border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600;
+    padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  }
+  .lang button[aria-pressed="true"] { background: var(--chip); color: var(--text); }
+
+  .notice { margin: 0 0 36px; padding: 14px 16px; background: var(--accent-soft); border-radius: 12px; font-size: 15px; }
+  .notice p { margin: 0; }
+  .notice p + p { margin-top: 8px; }
+
+  h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.3; }
+  h3 { margin: 2px 0 6px; font-size: 18px; line-height: 1.3; }
+  section { margin: 0 0 40px; }
+  p { margin: 0 0 10px; }
+
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+  ol > li { position: relative; padding: 0 0 22px 50px; counter-increment: step; }
+  ol > li::before {
+    content: counter(step); position: absolute; left: 0; top: -2px;
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
+    background: var(--accent-soft); color: var(--accent); font-weight: 700;
+  }
+  ol > li p { margin: 0; }
+
+  .feats { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 16px; }
+  .feats li { display: flex; gap: 10px; }
+  .feats li::before { content: "✕"; flex: none; width: 1em; font-weight: 700; color: var(--no); }
+
+  .stato { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .stato li { display: flex; gap: 12px; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+  .stato .tag {
+    flex: none; align-self: flex-start; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em;
+    padding: 2px 8px; border-radius: 6px; background: var(--chip); color: var(--muted);
+  }
+  .stato .tag.ok { background: var(--accent-soft); color: var(--accent); }
+  .stato .tag.wait { color: var(--wait); }
+  .stato strong { display: block; }
+  .stato .d { color: var(--muted); font-size: 15px; }
+
+  details { border-top: 1px solid var(--line); }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { padding: 14px 0; cursor: pointer; font-weight: 600; }
+  details p { color: var(--muted); }
+
+  footer { margin-top: 40px; font-size: 14px; color: var(--muted); }
+
+  /* Each text is written twice, lang="it" and lang="en"; the switch shows one. */
+  html[data-lang="en"] body [lang="it"], html:not([data-lang="en"]) body [lang="en"] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Compila PTOF</h1>
+      <p class="lead" lang="it">Il PTOF della tua scuola su SIDI, compilato da Claude. Tu entri in SIDI e rispondi alle domande.</p>
+      <p class="lead" lang="en">Your school's PTOF on SIDI, filled in by Claude. You sign in to SIDI and answer the questions.</p>
+    </div>
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button type="button" data-lang="it" aria-pressed="true">IT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="notice" lang="it">
+    <p><strong>In preparazione: non si può ancora installare.</strong> È stato costruito e provato sul PTOF
+    di una scuola (triennio 2025-2028, aggiornamento 2026/27). Per usarlo con qualsiasi scuola mancano due
+    passi, descritti qui sotto.</p>
+    <p>Compila: non è una consulenza e non decide al posto della scuola. Claude può sbagliare, e il
+    controllo finale è della dirigente.</p>
+  </div>
+  <div class="notice" lang="en">
+    <p><strong>In preparation: it can't be installed yet.</strong> It was built and tested on one school's
+    PTOF (2025-2028, 2026/27 update). Two steps remain before any school can use it, described below.</p>
+    <p>It fills in forms: it is not a consultancy and does not decide for the school. Claude can make
+    mistakes, and the final check is the head teacher's.</p>
+  </div>
+
+  <section aria-labelledby="come">
+    <h2 id="come" lang="it">Come funzionerà</h2>
+    <h2 lang="en">How it will work</h2>
+    <ol>
+      <li>
+        <h3 lang="it">Installi il plugin</h3>
+        <h3 lang="en">Install the plugin</h3>
+        <p lang="it">Nell'<a href="https://claude.ai/download">app Claude per computer</a>, con un piano a pagamento.</p>
+        <p lang="en">In the <a href="https://claude.ai/download">Claude desktop app</a>, on a paid plan.</p>
+      </li>
+      <li>
+        <h3 lang="it">Rispondi alle domande</h3>
+        <h3 lang="en">Answer the questions</h3>
+        <p lang="it">In chat, in italiano, sui fatti che solo la scuola conosce: un progetto si fa ancora? chi è il referente? «Non so» va bene: quella casella resta com'è.</p>
+        <p lang="en">In the chat, in Italian, about the facts only the school knows: is a project still running? who is the referente? «Non so» is fine: that box stays as it is.</p>
+      </li>
+      <li>
+        <h3 lang="it">Entri in SIDI</h3>
+        <h3 lang="en">Sign in to SIDI</h3>
+        <p lang="it">Con le tue credenziali, nel browser accanto alla chat. La password la scrivi tu nella pagina del Ministero: Claude non la vede e non la chiede mai.</p>
+        <p lang="en">With your own credentials, in the browser next to the chat. You type the password on the Ministry's page: Claude never sees it or asks for it.</p>
+      </li>
+      <li>
+        <h3 lang="it">Claude compila e rilegge</h3>
+        <h3 lang="en">Claude fills it in and reads it back</h3>
+        <p lang="it">Pagina per pagina, con i controlli del portale stesso; salva e rilegge ogni valore. Se ti fermi, la volta dopo si riprende da lì.</p>
+        <p lang="en">Page by page, through the portal's own controls; it saves and reads every value back. If you stop, the next time picks up from there.</p>
+      </li>
+      <li>
+        <h3 lang="it">Sfogli l'anteprima e dici «sì»</h3>
+        <h3 lang="en">Look through the preview and say «sì»</h3>
+        <p lang="it">Claude scarica l'anteprima del PTOF come sarà pubblicato. Solo dopo che l'hai guardata, e solo con il tuo «sì» in chat, lo pubblica su Scuola in Chiaro.</p>
+        <p lang="en">Claude downloads the preview of the PTOF as it will be published. Only after you've looked at it, and only on your «sì» in the chat, does it publish it on Scuola in Chiaro.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="mai">
+    <h2 id="mai" lang="it">Cosa non fa mai</h2>
+    <h2 lang="en">What it never does</h2>
+    <ul class="feats" lang="it">
+      <li>Non vede né chiede la password SIDI</li>
+      <li>Non pubblica senza il tuo «sì» in chat, detto in quel momento</li>
+      <li>Non preme Pulisci, Importa o Elimina</li>
+      <li>Non manda richieste nascoste al portale: usa solo i menu e i pulsanti della pagina</li>
+      <li>Non va avanti se il Ministero ha cambiato una pagina: si ferma e lo dice</li>
+    </ul>
+    <ul class="feats" lang="en">
+      <li>Doesn't see or ask for the SIDI password</li>
+      <li>Doesn't publish without your «sì» in the chat, given at that moment</li>
+      <li>Doesn't press Pulisci, Importa or Elimina</li>
+      <li>Sends no hidden requests to the portal: only the page's own menus and buttons</li>
+      <li>Doesn't carry on if the Ministry changed a page: it stops and says so</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="stato">
+    <h2 id="stato" lang="it">A che punto è</h2>
+    <h2 lang="en">Where it stands</h2>
+    <ul class="stato">
+      <li>
+        <span class="tag ok" lang="it">Fatto</span><span class="tag ok" lang="en">Done</span>
+        <div>
+          <strong lang="it">1. Il motore</strong><strong lang="en">1. The engine</strong>
+          <span class="d" lang="it">La protezione che blocca ogni salvataggio non previsto, la mappa di tutte le pagine del PTOF su SIDI, il compilatore che rilegge ogni valore.</span>
+          <span class="d" lang="en">The guard that blocks any save not in the plan, the map of every PTOF page on SIDI, the filler that reads every value back.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tag wait" lang="it">Da fare</span><span class="tag wait" lang="en">To do</span>
+        <div>
+          <strong lang="it">2. Il pacchetto della scuola</strong><strong lang="en">2. The school's pack</strong>
+          <span class="d" lang="it">Dal PTOF della scuola e dal suo RAV (pubblico su Scuola in Chiaro), una bozza di cosa scrivere in ogni pagina e delle domande da fare.</span>
+          <span class="d" lang="en">From the school's own PTOF and its RAV (public on Scuola in Chiaro), a draft of what to write on each page and which questions to ask.</span>
+        </div>
+      </li>
+      <li>
+        <span class="tag wait" lang="it">Da fare</span><span class="tag wait" lang="en">To do</span>
+        <div>
+          <strong lang="it">3. Il plugin</strong><strong lang="en">3. The plugin</strong>
+          <span class="d" lang="it">Da installare nell'app Claude, per qualsiasi scuola.</span>
+          <span class="d" lang="en">To install in the Claude app, for any school.</span>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <details lang="it">
+    <summary>È uno strumento del Ministero?</summary>
+    <p>No. Non è affiliato al Ministero dell'Istruzione e del Merito né approvato da esso. Usa il portale SIDI come lo usa una persona, con l'accesso della scuola.</p>
+  </details>
+  <details lang="en">
+    <summary>Is it a Ministry tool?</summary>
+    <p>No. It is not affiliated with or endorsed by the Ministero dell'Istruzione e del Merito. It uses the SIDI portal as a person does, with the school's own sign-in.</p>
+  </details>
+  <details lang="it">
+    <summary>Dove vanno i dati della scuola?</summary>
+    <p>Le risposte restano in una cartella sul computer della dirigente. Passano dalla conversazione con Claude, come ogni conversazione, e finiscono sul portale. Compila PTOF non ha un server suo.</p>
+  </details>
+  <details lang="en">
+    <summary>Where does the school's data go?</summary>
+    <p>The answers stay in a folder on the head teacher's computer. They go through the Claude conversation, as any conversation does, and onto the portal. Compila PTOF has no server of its own.</p>
+  </details>
+  <details lang="it">
+    <summary>Chi risponde di quello che c'è scritto nel PTOF?</summary>
+    <p>La scuola, come sempre: il Collegio dei docenti lo elabora e il Consiglio di istituto lo approva. Compila PTOF scrive sul portale quello che la scuola ha deciso, e chiede invece di supporre ogni fatto che non sa.</p>
+  </details>
+  <details lang="en">
+    <summary>Who answers for what the PTOF says?</summary>
+    <p>The school, as always: the Collegio dei docenti draws it up and the Consiglio di istituto approves it. Compila PTOF writes on the portal what the school decided, and asks rather than assumes every fact it doesn't know.</p>
+  </details>
+  <details lang="it">
+    <summary>Quanto costa?</summary>
+    <p>Compila PTOF è gratuito e open source. Serve un piano a pagamento di Claude.</p>
+  </details>
+  <details lang="en">
+    <summary>What does it cost?</summary>
+    <p>Compila PTOF is free and open source. It needs a paid Claude plan.</p>
+  </details>
+  <details lang="it">
+    <summary>Vorrei usarlo nella mia scuola</summary>
+    <p>Diccelo con il <a href="https://github.com/liammaher/compila-ptof/issues/new/choose">modulo su GitHub</a>, senza nomi né dati della scuola: ci aiuta a capire quali pagine e quali casi preparare per primi.</p>
+  </details>
+  <details lang="en">
+    <summary>I'd like to use it at my school</summary>
+    <p>Tell us with the <a href="https://github.com/liammaher/compila-ptof/issues/new/choose">form on GitHub</a>, without names or the school's data: it helps decide which pages and cases to prepare first.</p>
+  </details>
+
+  <footer>
+    <span lang="it">Gratuito e open source (MIT). Non è uno strumento ufficiale: non è affiliato al Ministero dell'Istruzione e del Merito.
+    <a href="https://github.com/liammaher/compila-ptof/blob/main/docs/responsible-use.md">Uso responsabile</a> ·
+    <a href="https://github.com/liammaher/compila-ptof">Codice</a></span>
+    <span lang="en">Free and open source (MIT). Not an official tool: not affiliated with the Ministero dell'Istruzione e del Merito.
+    <a href="https://github.com/liammaher/compila-ptof/blob/main/docs/responsible-use.md#english">Responsible use</a> ·
+    <a href="https://github.com/liammaher/compila-ptof">Code</a></span>
+  </footer>
+</main>
+<script>
+  // The page is written in Italian and English; the switch shows one.
+  var TITLE = { it: "Compila PTOF", en: "Compila PTOF: the school's PTOF on SIDI" };
+  function setLang(lang) {
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = lang;
+    document.title = TITLE[lang];
+    document.querySelectorAll(".lang button").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+    try { localStorage.setItem("lang", lang); } catch (e) {}
+  }
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+  try { if (localStorage.getItem("lang") === "en") setLang("en"); } catch (e) {}
+</script>
+</body>
+</html>
