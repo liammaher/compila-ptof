@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- A fake PTOF page for test_compila.py: a checklist voce whose tick opens Stato and
+     Approfondimento, a text box, a select, a radio, an editor (a stand-in for Summernote), and a
+     Salva whose own check refuses a ticked voce with no Stato, as the portal's does. No real data.
+     Served by Playwright on https://bench.test/PTOF/compila (page.route), never from the network. -->
+<html lang="it">
+<head><meta charset="utf-8"><title>SIDI PTOF - Banco del compilatore</title>
+<style>.nascosto { display: none; } .modal { display: none; }</style>
+<script>
+  // A stand-in for jQuery + Summernote: the API compila.js uses, nothing else.
+  window.jQuery = function (el) {
+    return {
+      summernote(cmd, v) {
+        const ed = el.tagName === 'DIV' ? el : el.nextElementSibling.querySelector('.note-editable');
+        if (v === undefined) return ed.innerHTML;
+        ed.innerHTML = v;
+        if (el.tagName === 'DIV') el.closest('li').querySelector('input[name^=apr_]').value = v; else el.value = v;
+        return this;
+      },
+      trigger(tp) { if (tp === 'click') el.click(); else el.dispatchEvent(new Event(tp, { bubbles: true })); return this; },
+    };
+  };
+  window.jQuery.fn = { summernote: function () {} };
+</script></head>
+<body>
+<div id="main-container">
+  <h2>Benessere di prova</h2>
+  <form id="form-sezione" method="post" action="/PTOF/curricolo/salva/19">
+    <input type="hidden" name="token" value="t0">
+    <label for="descrizione">Descrizione</label>
+    <textarea id="descrizione" name="summernoteDescrizione" class="summernote"></textarea><div class="note-editor"><div class="note-editable"></div></div>
+
+    <label for="referente">Referente</label>
+    <input type="text" id="referente" name="referente" maxlength="100">
+
+    <label for="ordine">Ordine di scuola</label>
+    <select id="ordine" name="ordine"><option value="">-- Seleziona --</option><option value="EE">Primaria</option><option value="MM">Secondaria</option></select>
+
+    <h4>Raccordo con il territorio</h4>
+    <input type="radio" name="raccordo" value="S"> Sì
+    <input type="radio" name="raccordo" value="N" checked> No
+
+    <ul>
+      <!-- the portal's own markup for a voce (curricolo/19, read from the offline copy) -->
+      <li class="list-group-item checkbox riga-voce" data-k="BEN|001|2|1" data-voce-base="BEN|001|2">
+        <label class="container-check"><input type="checkbox" class="chk-voce" id="chk_BEN_001_2_1" data-k="BEN|001|2|1">
+          <span class="checkmark"></span> Costituzione del team antibullismo</label>
+        <div class="tendina-voce" id="ten_BEN_001_2_1" style="display: none;">
+          <div class="titolo-campo">* Stato di attuazione</div>
+          <select class="form-control sta-voce" disabled><option value="" selected>Selezionare</option><option value="R">Presente a regime</option><option value="A">In fase di attivazione</option></select>
+          <div class="titolo-campo">* Approfondimento</div>
+          <div class="text-editor"><div id="apr-edit_BEN_001_2_1" class="summernote-voce"></div>
+            <input type="hidden" name="apr_BEN|001|2|1" id="apr_BEN_001_2_1" value="" disabled></div>
+        </div>
+      </li>
+      <!-- a Lista attività voce (curricolo/20's markup, from the offline copy): not yet saved -->
+      <li class="list-group-item checkbox riga-voce blocco-elenco-selezioni" data-k="PRT|001|1|1" data-voce-base="PRT|001|1">
+        <label class="container-check"><input type="checkbox" class="chk-voce" id="chk_PRT_001_1_1" data-k="PRT|001|1|1">
+          <span class="checkmark"></span> Agenda SUD/NORD</label>
+        <div class="attivita-voce" data-voce="PRT|001|1|1" data-salvata="false">
+          <table class="righe-attivita"><tr data-attivita="5"><td class="titolo-attivita">Vecchia attività</td>
+            <td><a href="#" class="apri-attivita" data-attivita="5" title="Modifica"><i class="fa fa-pencil-square-o"></i></a>
+              <a href="#" class="elimina-attivita" data-attivita="5" title="Elimina"><i class="fa fa-trash"></i></a></td></tr></table>
+          <a href="#" class="btn apri-attivita" data-attivita="0">Aggiungi attività</a>
+        </div>
+      </li>
+    </ul>
+    <div class="alert-danger nascosto" id="errore"></div>
+    <button type="button" id="but-salva">Salva</button>
+    <button type="button" id="but-pulisci" data-path="curricolo/eliminaSottosezione/19">Pulisci</button>
+  </form>
+  <form id="frmAttivitaVoce" method="post" action=""><input type="hidden" name="token" value="t0"></form>
+  <form id="form-elimina" method="post" action="/PTOF/curricolo/elimina/19"><input type="hidden" name="token" value="t0"></form>
+</div>
+<script>
+  document.querySelector('.chk-voce').addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    li.querySelector('.tendina-voce').style.display = e.target.checked ? '' : 'none';
+    li.querySelectorAll('select, input[type=hidden]').forEach((x) => { x.disabled = !e.target.checked; });
+  });
+  // the page's vaiAllaScheda (curricolo pages, read from the offline copy)
+  function vaiAllaScheda(link, azione) {
+    const pezzi = link.closest('.attivita-voce').dataset.voce.split('|');
+    const form = document.getElementById('frmAttivitaVoce');
+    form.action = '/PTOF/curricolo/dettaglio/attivita-voce/20/' + pezzi.join('/') + '/' + link.dataset.attivita + azione;
+    form.submit();
+  }
+  document.querySelectorAll('.apri-attivita').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const salvata = e.target.closest('.attivita-voce').dataset.salvata === 'true';
+    if (salvata || confirm('Le altre modifiche non salvate di questa pagina andranno perse. Continuare?')) vaiAllaScheda(e.target.closest('a'), '');
+  }));
+  document.querySelector('.elimina-attivita').addEventListener('click', (e) => {
+    e.preventDefault();
+    if (confirm("Confermare l'eliminazione dell'attivita'?")) vaiAllaScheda(e.target.closest('a'), '/elimina');
+  });
+  document.getElementById('but-salva').addEventListener('click', () => {
+    const li = document.querySelector('li.riga-voce');
+    const err = document.getElementById('errore');
+    if (li.querySelector('.chk-voce').checked && !li.querySelector('select.sta-voce').value) {
+      err.textContent = 'Selezionare lo stato di attuazione per la voce Team antibullismo';
+      err.classList.remove('nascosto');
+      return;
+    }
+    err.classList.add('nascosto');
+    document.getElementById('form-sezione').submit();
+  });
+</script>
+</body>
+</html>

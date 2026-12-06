@@ -1,0 +1,297 @@
+[
+ {
+  "key": "home",
+  "apri": "SIDI.go('home')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "home/gestione",
+  "apri": "SIDI.go('home'); SIDI.go('home/gestione') (Gestisci piano: a page, every button on it blocked)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "home/storico-piano",
+  "apri": "SIDI.go('home'); SIDI.go('home/storico-piano')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scuola-contesto/03",
+  "apri": "SIDI.go('scuola-contesto'); SIDI.go('scuola-contesto/03')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scuola-contesto/02",
+  "apri": "SIDI.go('scuola-contesto/02')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scuola-contesto/04",
+  "apri": "SIDI.go('scuola-contesto/04')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scuola-contesto/05",
+  "apri": "SIDI.go('scuola-contesto/05')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/02",
+  "apri": "SIDI.go('scelte-strategiche'); SIDI.go('scelte-strategiche/02')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/03",
+  "apri": "SIDI.go('scelte-strategiche/03')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/04",
+  "apri": "SIDI.go('scelte-strategiche/04')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/04/percorso",
+  "apri": "from 04: SIDI.open('prgpercorso', 1)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/04/attivita",
+  "apri": "from the percorso: SIDI.open('prgattivita', 1)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/05",
+  "apri": "SIDI.go('scelte-strategiche/05')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/05/area-01",
+  "apri": "from 05: SIDI.open('codarea', '01')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/05/area-02",
+  "apri": "from 05: SIDI.open('codarea', '02')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/05/area-03",
+  "apri": "from 05: SIDI.open('codarea', '03')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/05/area-05",
+  "apri": "from 05: SIDI.open('codarea', '05')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/05/area-07",
+  "apri": "from 05: SIDI.open('codarea', '07')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/05/area-09",
+  "apri": "from 05: SIDI.open('codarea', '09')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/05/area-05/percorso",
+  "apri": "from area-05: the first Percorsi curricolari row's edit icon (data-codpercorso 01; every row's data-progpercorso is 0, no percorso saved, so it opens a blank one: SIDI.nuovo = 'progpercorso', SIDI.allow('nuovo'), then the click). Read 6 December 2026 and left unsaved: the area still showed every progpercorso 0 after. Guida Operativa p. 33",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/05/area-05/percorso-extracurricolare",
+  "apri": "from area-05: «Aggiungi percorso extracurricolare» (data-progpercorsoxc 0, as above). Read 6 December 2026 and left unsaved. Guida Operativa pp. 32-35",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/07",
+  "apri": "SIDI.go('scelte-strategiche/07')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/07/progetto",
+  "apri": "from 07: SIDI.open('prg', 19444) (a project: data-prg)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "scelte-strategiche/08",
+  "apri": "SIDI.go('scelte-strategiche/08')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/02",
+  "apri": "SIDI.go('curricolo'); SIDI.go('curricolo/02')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/04",
+  "apri": "SIDI.go('curricolo/04')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/04/obiettivo",
+  "apri": "from 04: SIDI.open('obiettivo', '01') (ed. civica, EE nucleo 01 traguardo 01)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/04/obiettivo-mm",
+  "apri": "from 04: SIDI.open('dettaglioobiettivo', {ciclo: 'MM', nucleo: '01', traguardo: '01', obiettivo: '01'}) (ed. civica, secondaria: the same form with Classe I-III, so a fingerprint of its own)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/04/iniziativa",
+  "apri": "from 04: the one Iniziativa di sensibilizzazione's edit icon, SIDI.open('prginiziativa', 1) (data-prginiziativa 1 is the record; 0 is Aggiungi, a new one: never)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/03",
+  "apri": "SIDI.go('curricolo/03')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/08",
+  "apri": "SIDI.go('curricolo/08')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/08/valutazioni",
+  "apri": "from 08: SIDI.open('ordine', 'IP')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/06",
+  "apri": "SIDI.go('curricolo/06')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/06/ampliamento",
+  "apri": "from 06: SIDI.open('attivita', 30)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/07",
+  "apri": "SIDI.go('curricolo/07')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/07/attivita",
+  "apri": "from 07: SIDI.open('progattivita', 3) (a 2022/23 activity, read-only: dettaglioprecedente; 20 of 22 fields disabled. The form for a new activity opens only through Aggiungi, a new record, and was not read)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/09",
+  "apri": "SIDI.go('curricolo/09')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/09/risorse-interne",
+  "apri": "from 09: SIDI.open('action', '/PTOF/curricolo/dettaglio/09/risorseInterne')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/09/risorse-esterne",
+  "apri": "from 09: SIDI.open('action', '/PTOF/curricolo/dettaglio/09/risorseEsterne')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/17",
+  "apri": "SIDI.go('curricolo/17')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/15",
+  "apri": "SIDI.go('curricolo/15')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/15/azione",
+  "apri": "from 15: SIDI.open('azione-principale', 1)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/16",
+  "apri": "SIDI.go('curricolo/16')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/16/modulo",
+  "apri": "from 16: SIDI.open('modulo-principale', 1)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/18",
+  "apri": "SIDI.go('curricolo/18')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/19",
+  "apri": "SIDI.go('curricolo/19')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/20",
+  "apri": "SIDI.go('curricolo/20')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/scheda-attivita",
+  "apri": "from 17: COMPILA.apriScheda('ITZ|001|2|1') (Aggiungi attività: a new scheda, id 0; read 6 December 2026 signed in and left unsaved: opening it creates nothing, the voce still listed 0 activities after. The same form under every Lista attività voce, Guida Operativa pp. 78-79, 98-101)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "curricolo/18/percorso",
+  "apri": "from 18: «Aggiungi percorso» (data-percorso 0, as for area-05's percorsi). Read 6 December 2026 and left unsaved (the list still empty after); secondo ciclo, does not apply",
+  "nonCrawlato": null
+ },
+ {
+  "key": "modello-organizzativo/07",
+  "apri": "SIDI.go('modello-organizzativo'); SIDI.go('modello-organizzativo/07')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "modello-organizzativo/02",
+  "apri": "SIDI.go('modello-organizzativo/02')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "modello-organizzativo/03",
+  "apri": "SIDI.go('modello-organizzativo/03')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "modello-organizzativo/04",
+  "apri": "SIDI.go('modello-organizzativo/04')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "modello-organizzativo/04/rete",
+  "apri": "from 04: SIDI.open('progrete', 1)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "modello-organizzativo/05",
+  "apri": "SIDI.go('modello-organizzativo/05')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "modello-organizzativo/05/attivita",
+  "apri": "from 05: SIDI.open('.btn-dettaglio-pfpd', 1)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "modello-organizzativo/06",
+  "apri": "SIDI.go('modello-organizzativo/06')",
+  "nonCrawlato": null
+ },
+ {
+  "key": "modello-organizzativo/06/attivita",
+  "apri": "from 06: SIDI.open('.btn-dettaglio-pfata', 1)",
+  "nonCrawlato": null
+ },
+ {
+  "key": "monitoraggio/01",
+  "apri": "SIDI.go('monitoraggio')",
+  "nonCrawlato": null
+ }
+]

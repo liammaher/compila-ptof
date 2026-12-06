@@ -1,0 +1,140 @@
+{
+ "curricolo/04": [
+  "Definire il monte ore annuale"
+ ],
+ "curricolo/04/obiettivo": [
+  "Collegare almeno un anno di corso",
+  "Collegare almeno una disciplina"
+ ],
+ "curricolo/04/obiettivo-mm": [
+  "Collegare almeno un anno di corso",
+  "Collegare almeno una disciplina"
+ ],
+ "curricolo/06/ampliamento": [
+  "Indicare il collegamento dell'iniziativa",
+  "Inserire i risultati attesi",
+  "Inserire il titolo",
+  "Inserire la descrizione sintetica"
+ ],
+ "curricolo/08/valutazioni": [
+  "La sezione Criteri"
+ ],
+ "curricolo/09": [
+  "La sezione Eventuale approfondimento",
+  "Nella voce Valutazione, continuità e orientamento"
+ ],
+ "curricolo/15/azione": [
+  "Collegare almeno una metodologia",
+  "Il campo Descrizione dell'azione",
+  "Il campo Titolo dell'azione"
+ ],
+ "curricolo/16/modulo": [
+  "Il campo Attività previste"
+ ],
+ "curricolo/scheda-attivita": [
+  "Inserire i risultati attesi",
+  "Inserire il titolo dell'attività",
+  "Inserire la classe",
+  "Inserire la descrizione sintetica"
+ ],
+ "home/gestione @ pannello Approva e pubblica": [
+  "Per poter pubblicare il PTOF è necessario compilare tutti i campi"
+ ],
+ "home/gestione @ pannello Genera PTOF": [
+  "E' necessario pubblicare almeno una sottosezione"
+ ],
+ "modello-organizzativo/02": [
+  "Togliendo la selezione del gruppo"
+ ],
+ "modello-organizzativo/02 @ riga del funzionigramma": [
+  "Il campo Compiti principali",
+  "Il campo Funzioni",
+  "Il campo N. unità attive",
+  "Il campo Ruoli/organismo"
+ ],
+ "modello-organizzativo/02 @ riga dell'organico": [
+  "Il campo Classe di concorso",
+  "Il campo Descrizione",
+  "Il campo N. Unità attive"
+ ],
+ "modello-organizzativo/02 @ riga nuova del funzionigramma": [
+  "Il campo Compiti principali",
+  "Il campo Funzioni",
+  "Il campo N. unità attive",
+  "Il campo Ruoli/organismo"
+ ],
+ "modello-organizzativo/02 @ riga nuova dell'organico": [
+  "Il campo Classe di concorso",
+  "Il campo Descrizione",
+  "Il campo N. Unità attive",
+  "Il campo Ordine scuola"
+ ],
+ "modello-organizzativo/03 @ responsabile d'ufficio": [
+  "Il campo Funzioni"
+ ],
+ "modello-organizzativo/03 @ responsabile d'ufficio nuovo": [
+  "Il campo Funzioni",
+  "Il campo Responsabile/Ufficio"
+ ],
+ "modello-organizzativo/03 @ servizio offerto nuovo": [
+  "Il campo Servizio offerto"
+ ],
+ "modello-organizzativo/04/rete": [
+  "Il campo Denominazione della Rete",
+  "Selezionare almeno un'elemento nella sezione Finalita'",
+  "Selezionare un Ruolo",
+  "Selezionare un Soggetto"
+ ],
+ "modello-organizzativo/04/rete#nuovo": [
+  "Il campo Denominazione della Rete",
+  "Selezionare almeno un'elemento nella sezione Finalita'",
+  "Selezionare un Ruolo",
+  "Selezionare un Soggetto"
+ ],
+ "modello-organizzativo/05/attivita": [
+  "Il campo Descrizione dell'attività di formazione",
+  "Il campo Titolo"
+ ],
+ "modello-organizzativo/05/attivita#nuovo": [
+  "Il campo Descrizione dell'attività di formazione",
+  "Il campo Titolo"
+ ],
+ "modello-organizzativo/06/attivita": [
+  "Il campo Descrizione dell'attività di formazione",
+  "Il campo Titolo"
+ ],
+ "scelte-strategiche/04/attivita": [
+  "Il campo Descrizione Attività",
+  "Il campo Risultati attesi",
+  "Il campo Titolo Attività"
+ ],
+ "scelte-strategiche/04/attivita#nuovo": [
+  "Il campo Descrizione Attività",
+  "Il campo Risultati attesi",
+  "Il campo Titolo Attività"
+ ],
+ "scelte-strategiche/04/percorso": [
+  "Il campo Titolo del percorso",
+  "Il percorso deve essere collegato",
+  "Indicare se il percorso è stato aggiornato"
+ ],
+ "scelte-strategiche/04/percorso#nuovo": [
+  "Il campo Breve descrizione del percorso",
+  "Il campo Titolo del percorso",
+  "Il percorso deve essere collegato almeno ad un obiettivo",
+  "Il percorso deve essere collegato almeno ad una coppia"
+ ],
+ "scelte-strategiche/05/area-01": [
+  "La sezione del testo libero"
+ ],
+ "scelte-strategiche/05/area-02": [
+  "La sezione del testo libero"
+ ],
+ "scelte-strategiche/05/area-05": [
+  "\"Descrizione sintetica",
+  "\"Titolo\""
+ ],
+ "scuola-contesto/03": [
+  "La sezione Eventuale approfondimento"
+ ]
+}

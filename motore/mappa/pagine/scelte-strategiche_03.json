@@ -1,0 +1,116 @@
+{
+ "azioni": [
+  {
+   "path": "scelte-strategiche/<n>",
+   "t": "Priorità desunte dal RAV"
+  },
+  {
+   "path": "scelte-strategiche/<n>",
+   "t": "Obiettivi formativi prioritari (art. 1, comma 7 L. 107/15)"
+  },
+  {
+   "path": "scelte-strategiche/<n>",
+   "t": "Piano di miglioramento"
+  },
+  {
+   "path": "scelte-strategiche/<n>",
+   "t": "Principali elementi di innovazione"
+  },
+  {
+   "path": "scelte-strategiche/<n>",
+   "t": "Iniziative della scuola in relazione alla «Missione 1.4-Istr"
+  },
+  {
+   "path": "scelte-strategiche/<n>",
+   "t": "Mission e Vision"
+  },
+  {
+   "guard": "button \"Pulisci\"",
+   "path": "scelte-strategiche/<n>",
+   "t": "Pulisci"
+  },
+  {
+   "guard": "save or delete button",
+   "t": "Salva"
+  },
+  {
+   "path": "home",
+   "t": "Home"
+  },
+  {
+   "t": "Lista obiettivi"
+  },
+  {
+   "t": "inserisci obiettivo formativo"
+  },
+  {
+   "mod": 1,
+   "t": "x"
+  },
+  {
+   "mod": 1,
+   "t": "Annulla"
+  },
+  {
+   "guard": "save or delete button",
+   "mod": 1,
+   "t": "Prosegui"
+  }
+ ],
+ "campi": [
+  {
+   "blk": "#collapse-1",
+   "g": "Lista obiettivi",
+   "js": true,
+   "k": "checkbox",
+   "l": "",
+   "n": "lista[].checked",
+   "righe": [
+    "1. · valorizzazione e potenziamento delle competenze linguistiche, con particolare riferimento all'italiano nonché alla lingua inglese e ad ",
+    "2. · potenziamento delle competenze matematico-logiche e scientifiche Attività di ampliamento collegate Alfabetizzazione tecnologica Giochi ",
+    "3. · potenziamento delle competenze nella pratica e nella cultura musicali, nell'arte e nella storia dell'arte, nel cinema, nelle tecniche e",
+    "4. · sviluppo delle competenze in materia di cittadinanza attiva e democratica attraverso la valorizzazione dell'educazione interculturale e",
+    "5. · sviluppo di comportamenti responsabili ispirati alla conoscenza e al rispetto della legalità, della sostenibilità ambientale, dei beni ",
+    "6. · alfabetizzazione all'arte, alle tecniche e ai media di produzione e diffusione delle immagini Attività di ampliamento collegate Progett",
+    "7. · potenziamento delle discipline motorie e sviluppo di comportamenti ispirati a uno stile di vita sano, con particolare riferimento all'a",
+    "8. · sviluppo delle competenze digitali degli studenti, con particolare riguardo al pensiero computazionale, all'utilizzo critico e consapev",
+    "9. · potenziamento delle metodologie laboratoriali e delle attività di laboratorio Attività di ampliamento collegate A Scuola di … Sicurezza",
+    "10. · prevenzione e contrasto della dispersione scolastica, di ogni forma di discriminazione e del bullismo, anche informatico; potenziament",
+    "11. · valorizzazione della scuola intesa come comunità attiva, aperta al territorio e in grado di sviluppare e aumentare l'interazione con l",
+    "12. · apertura pomeridiana delle scuole e riduzione del numero di alunni e di studenti per classe o per articolazioni di gruppi di classi, a",
+    "13. · incremento dell'alternanza scuola-lavoro nel secondo ciclo di istruzione",
+    "14. · valorizzazione di percorsi formativi individualizzati e coinvolgimento degli alunni e degli studenti Attività di ampliamento collegate",
+    "15. · individuazione di percorsi e di sistemi funzionali alla premialità e alla valorizzazione del merito degli alunni e degli studenti",
+    "16. · alfabetizzazione e perfezionamento dell'italiano come lingua seconda attraverso corsi e laboratori per studenti di cittadinanza o di l",
+    "17. · definizione di un sistema di orientamento Attività di ampliamento collegate Orienta - Mente “Orienta-Mente con STEAM e Musica” PN21/27"
+   ],
+   "v": "true"
+  }
+ ],
+ "crawled": "2026-12-05T20:55:00.991Z",
+ "fp": "cba9efa28b95fd19",
+ "fpScuola": true,
+ "key": "scelte-strategiche/03",
+ "limiti": [
+  "maxlength=\"1000"
+ ],
+ "menu": "scelte-strategiche",
+ "nascosti": [
+  "desTesParLib",
+  "lista[].description",
+  "lista[].prg",
+  "lista[].value",
+  "token"
+ ],
+ "tabelle": [
+  {
+   "col": [
+    "#.",
+    "valorizzazione e potenziamento delle competenze linguistiche",
+    ""
+   ]
+  }
+ ],
+ "titolo": "Obiettivi formativi prioritari (art. 1, comma 7 L. 107/15)",
+ "url": "/PTOF/index"
+}

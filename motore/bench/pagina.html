@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<!-- A fake PTOF page for test_crawl.py: the shapes crawl.js meets on the real portal, no real data.
+     Served by Playwright on https://bench.test/PTOF/ (page.route), never from the network. -->
+<html lang="it">
+<head><meta charset="utf-8"><title>SIDI PTOF - Banco di prova</title>
+<style>.modal { display: none; }</style></head>
+<body>
+<div id="header"><span class="utente">UTENTE DI PROVA</span></div>
+<ul class="nav"><li class="active"><a data-path="curricolo">Offerta formativa</a></li></ul>
+<div class="sidebar"><div class="menu-list"><ul id="menu-content">
+  <li><a href="" data-path="curricolo/04">Curricolo di Istituto</a></li>
+  <li><a href="" data-path="curricolo/06">Ampliamento dell'offerta formativa</a></li>
+  <!-- <li><a href="" data-path="curricolo/99">Una voce commentata</a></li> -->
+</ul></div></div>
+<div id="main-container">
+  <h2>Pagina di prova</h2>
+  <p class="nota">Compilare tutti i campi obbligatori prima di salvare la sezione di prova.</p>
+
+  <form id="frm" method="post" action="/PTOF/dispatch">
+    <input type="hidden" name="token" value="t0">
+    <input type="hidden" name="righe[0].id" value="1">
+    <input type="hidden" name="righe[1].id" value="2">
+
+    <div class="title"><h5>Titolo dell'iniziativa *</h5></div>
+    <div class="form-group"><input type="text" name="titolo" id="titolo" maxlength="100" value="Leggere insieme"></div>
+
+    <label for="referente">Referente</label>
+    <input type="text" id="referente" name="referente">
+
+    <label for="sintesi">Sintesi</label>
+    <textarea id="sintesi" name="sintesi" data-maxlength="1500"></textarea>
+
+    <label for="ordine">Ordine di scuola</label>
+    <select id="ordine" name="ordine">
+      <option value="">-- Seleziona --</option><option value="EE">Primaria</option><option value="MM">Secondaria</option>
+    </select>
+
+    <h4>Laboratori</h4>
+    <input type="checkbox" name="lista[0].flag" value="true" checked> Informatica
+    <input type="checkbox" name="lista[1].flag" value="true"> Scienze
+
+    <h4>Raccordo con il territorio</h4>
+    <input type="radio" name="raccordo" value="S"> Sì
+    <input type="radio" name="raccordo" value="N" checked> No
+    <div id="bloccoRete" style="display:none">
+      <label for="reteScelta">Rete</label>
+      <input type="text" id="reteScelta" name="reteScelta">
+    </div>
+
+    <table class="table">
+      <thead><tr><th>Classe</th><th>Posti</th></tr></thead>
+      <tbody><tr><td>A022</td><td><input type="number" name="righe[0].posti" value="3"></td></tr>
+             <tr><td>A028</td><td><input type="number" name="righe[1].posti" value=""></td></tr></tbody>
+    </table>
+    <table class="table griglia">
+      <thead><tr><th>Voce</th><th>Presente</th><th>Non presente</th></tr></thead>
+      <tbody><tr><td>Wi-Fi</td><td><input type="radio" name="rsp_AMB|001|1|1" value="PR"></td><td><input type="radio" name="rsp_AMB|001|1|1" value="NP"></td></tr>
+             <tr><td>Aule flessibili</td><td><input type="radio" name="rsp_AMB|001|2|1" value="PR"></td><td><input type="radio" name="rsp_AMB|001|2|1" value="NP"></td></tr>
+             <tr><td>1.</td><td>valorizzazione delle competenze linguistiche</td><td><input type="checkbox" name="lista[0].checked" value="true"></td></tr>
+             <tr><td>2.</td><td>potenziamento delle competenze matematiche<input type="hidden" name="lista[1].id" value="2"></td><td><input type="checkbox" name="lista[1].checked" value="true" checked></td></tr></tbody>
+    </table>
+    <div class="coppie">
+      <div class="divCoppia"><div class="col-md-6"><label class="container-check"><input type="checkbox" name="aree[0].rows[0].flag" value="true"></label></div>
+        <div class="col-md-6"><b>Priorità</b> Migliorare gli esiti in italiano</div></div>
+      <div class="divCoppia"><div class="col-md-6"><label class="container-check"><input type="checkbox" name="aree[0].rows[1].flag" value="true"></label></div>
+        <div class="col-md-6"><b>Priorità</b> Ridurre la variabilità tra le classi</div></div>
+    </div>
+
+    <ul>
+      <li class="riga-voce" data-k="BEN|001|1|1">
+        <input type="checkbox" class="chk-voce" checked><label>Regolamento contro il bullismo</label>
+        <select><option>-- stato --</option><option selected>Presente a regime</option><option>In fase di attivazione</option></select>
+        <textarea name="apr_BEN|001|1|1" maxlength="4000">Testo</textarea>
+      </li>
+      <li class="riga-voce" data-k="BEN|001|2|1">
+        <input type="checkbox" class="chk-voce"><label>Team antibullismo</label>
+        <select><option>-- stato --</option><option>Presente a regime</option><option>In fase di attivazione</option></select>
+      </li>
+    </ul>
+
+    <a href="#" data-path="curricolo/06">Ampliamento</a>
+    <a href="#" data-attivita="7">modifica</a>
+    <a href="#" data-attivita="0">Nuova iniziativa</a>
+    <a href="#" class="btn-del-riga"><i class="fa fa-trash"></i></a>
+    <div><button type="button" class="btn-upload"> Eventuale allegato </button></div>
+    <div class="pan-file-presente" style="display:block;"><div class="allegato_title"><span class="allegato_title_span">Allegato:</span> <a href="#" class="btn-download"><i class="fa fa-download"></i></a> Piano di prova.pdf</div></div>
+    <div><button type="button" class="btn-upload"> Eventuale allegato </button></div>
+    <div class="pan-file-presente" style="display:none;"><div class="allegato_title"><span class="allegato_title_span">Allegato:</span></div></div>
+    <button type="button" id="but-salva">Salva</button>
+    <input type="submit" value="Salva sezione">
+  </form>
+
+  <div class="modal" id="modalAggiungi">
+    <h4 class="modal-title">Aggiungi classe</h4>
+    <label for="numPosti">Numero posti</label><input type="number" id="numPosti">
+  </div>
+</div>
+<script>
+  // the page names the hidden field in its own script, as the portal does for a choice's block
+  document.querySelectorAll('input[name=raccordo]').forEach((r) => r.addEventListener('change', () => {
+    document.getElementById('reteScelta').parentElement.style.display = r.value === 'S' ? '' : 'none';
+  }));
+  var limite = { maxlength: 2000 };
+</script>
+</body>
+</html>
