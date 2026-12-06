@@ -60,6 +60,8 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import scuola  # noqa: E402  (the school's codice: the loader writes it to the page before sidi.js runs)
 ORIGINE = "https://miurjb18.pubblica.istruzione.it"   # the PTOF app (dove.js: PTOF); SIDI itself is sidi.pubblica…
 PEZZI = {"sidi": ("sidi.js", ("--lite",)), "crawl": ("crawl.js", ()), "compila": ("compila.js", ())}
 PEZZO_MAX = 40000   # a pane call: keep each under about 40 KB
@@ -82,6 +84,9 @@ def stripped(argv=None, prefisso=True):
         body = body[:start] + body[end:]
     if "--crawl-session" in argv:
         body = re.sub(r"// <solo-mappa>.*?// </solo-mappa>", "", body, flags=re.S)
+    if prefisso and sorgente(argv).name == "sidi.js":   # the hand paste: the school first
+        scuola.richiedi()
+        body = f"localStorage.setItem('ptof:scuola', {json.dumps(scuola.codice())});\n" + body
     if prefisso and "--crawl" in argv:   # crawl.js needs the guard of sidi.js in this page load
         body = "eval(sessionStorage.sidiJs);\n" + body
     if prefisso and "--compila" in argv:   # compila.js needs the guard and SIDI.identita (crawl.js)
@@ -118,9 +123,11 @@ def salva(nome):
 
 def carica(origine=ORIGINE):
     """The loader: on SIDI's origin only, every piece checked by sha256, then run in order."""
+    scuola.richiedi()   # the page needs the school's codice before sidi.js runs
     want = {n: sha(pezzo(n)) for n in PEZZI}
     return ("(async () => {\n"
             f"  if (location.origin !== {json.dumps(origine)}) return 'non sono su SIDI: ' + location.origin;\n"
+            f"  localStorage.setItem('ptof:scuola', {json.dumps(scuola.codice())});\n"
             "  const sha = async (s) => s === null ? null : Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))).map((b) => b.toString(16).padStart(2, '0')).join('');\n"
             f"  const want = {json.dumps(want)};\n"
             "  const manca = [];\n"

@@ -131,36 +131,46 @@
   {
    "k": "ITZ|001|1|1",
    "l": "Mobilità studentesca internazionale",
+   "lista": true,
    "tipo": "A+C"
   },
   {
    "k": "ITZ|001|2|1",
    "l": "Progetti Erasmus+ ed eTwinning",
+   "lista": true,
    "tipo": "A+C"
   },
   {
    "k": "ITZ|001|3|1",
    "l": "Certificazioni linguistiche",
+   "lista": true,
    "tipo": "A+C"
   },
   {
    "k": "ITZ|001|4|1",
    "l": "CertiLingua",
+   "lista": true,
    "tipo": "A+C"
   },
   {
    "k": "ITZ|001|5|1",
    "l": "Metodologia CLIL e insegnamento veicolare",
+   "lista": true,
    "tipo": "A+C"
   },
   {
    "k": "ITZ|001|6|1",
    "l": "Gemellaggi e partenariati con scuole estere",
+   "lista": true,
    "tipo": "A+C"
   },
   {
    "k": "ITZ|001|99|1",
    "l": "Altro",
+   "lista": true,
+   "max": {
+    "alt": 1000
+   },
    "tipo": "A+C"
   }
  ]

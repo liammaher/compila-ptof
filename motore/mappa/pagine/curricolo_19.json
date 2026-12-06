@@ -256,61 +256,73 @@
   {
    "k": "BEN|002|1|1",
    "l": "Educazione alle emozioni, alla relazione e alle regole del gruppo (circle time, albi illustrati)",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|2|1",
    "l": "Percorsi di alfabetizzazione emotiva e di gestione del conflitto",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|3|1",
    "l": "Programmi strutturati di sviluppo delle life skills (OMS) e delle competenze socio-emotive",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|4|1",
    "l": "Educazione civica: nucleo Cittadinanza digitale con moduli su bullismo e cyberbullismo",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|5|1",
    "l": "Percorsi di educazione alla legalità e alla giustizia",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|6|1",
    "l": "Educazione all'affettività, alla relazione e al rispetto nelle relazioni di genere",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|7|1",
    "l": "Prevenzione della violenza di genere, del sessismo online, del sexting, del revenge porn, del grooming",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|8|1",
    "l": "Prevenzione dei discorsi d'odio (hate speech), del razzismo, dell'omotransfobia, dell'abilismo",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|9|1",
    "l": "Educazione all'uso consapevole dei social network, della reputazione digitale e delle impronte digitali",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|10|1",
    "l": "Media education, riconoscimento di fake news, disinformazione, teorie del complotto",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|11|1",
    "l": "Percorsi sui rischi degli ambienti online: challenge pericolose, adescamento, deep fake, IA generativa",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|002|12|1",
    "l": "Peer education e figure di studenti student advisor / ambasciatori del rispetto",
+   "lista": true,
    "tipo": "C"
   },
   {
@@ -361,6 +373,7 @@
   {
    "k": "BEN|003|1|1",
    "l": "Educazione alla salute e ai corretti stili di vita (alimentazione, movimento, sonno, igiene)",
+   "lista": true,
    "tipo": "C"
   },
   {
@@ -451,21 +464,25 @@
   {
    "k": "BEN|004|11|1",
    "l": "Interventi di potenziamento delle competenze di base per studenti in fascia di rischio",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|004|12|1",
    "l": "Progetti di scuola aperta pomeridiana ed estiva (Piano Estate)",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|004|13|1",
    "l": "Patti educativi di comunità e reti con terzo settore, oratori, associazioni sportive",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "BEN|004|14|1",
    "l": "Supporto a studenti in condizione di fragilità socio-economica (comodato d'uso libri e device, contributi mensa/trasporti, borse di studio)",
+   "lista": true,
    "tipo": "C"
   },
   {

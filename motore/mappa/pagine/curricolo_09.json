@@ -604,6 +604,7 @@
   {
    "k": "INC|003|11|1",
    "l": "Attività di flessibilità organizzativa per consentire azioni didattiche di potenziamento e recupero",
+   "lista": true,
    "tipo": "C"
   },
   {
@@ -674,6 +675,7 @@
   {
    "k": "INC|004|10|1",
    "l": "Attività di flessibilità organizzativa volte alla personalizzazione dell'insegnamento per la valorizzazione dei talenti",
+   "lista": true,
    "tipo": "C"
   },
   {

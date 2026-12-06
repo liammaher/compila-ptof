@@ -32,6 +32,8 @@ The engine was built and tested on one school's PTOF 2025-2028 (update 2026/27),
     motore/compila.js    the filler (COMPILA.*)
     motore/dove.js       where the pane is, what to do next
     motore/sidi_paste.py the scripts ready to paste, and the loader that keeps them in the page
+    motore/scuola.py     where the engine finds the school: $PTOF_SCUOLA, else ./scuola/
+                         (a folder with scuola.json: {"codice": "<codice meccanografico>", "nome": "…"})
     motore/corsa.py      the run record: entry by entry, resume, the note when a run stops
     motore/impronte.py   fingerprints (the Ministry's form apart from the school's data), drift,
                          menu and attachment readers, the text export's rebuild
@@ -49,6 +51,7 @@ The engine was built and tested on one school's PTOF 2025-2028 (update 2026/27),
 ## Tests
 
     python3 -m pip install playwright && python3 -m playwright install chromium
+    mkdir -p scuola && echo '{"codice": "PROVA", "nome": "Scuola di prova"}' > scuola/scuola.json
     python3 motore/test_crawl.py
     python3 motore/test_compila.py
 

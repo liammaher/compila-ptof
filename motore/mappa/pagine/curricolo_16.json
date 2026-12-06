@@ -243,11 +243,13 @@
   {
    "k": "CON|002|10|1",
    "l": "Progetto accoglienza per i nuovi iscritti; inserimento graduale",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "CON|002|11|1",
    "l": "Attività di accoglienza per le classi prime (settimana dell'accoglienza, tutoraggio delle classi quinte)",
+   "lista": true,
    "tipo": "C"
   },
   {
@@ -258,16 +260,19 @@
   {
    "k": "CON|003|1|1",
    "l": "Attività di scoperta di sé, delle proprie preferenze e capacità (identità, autonomia, competenza)",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "CON|003|2|1",
    "l": "Percorsi di conoscenza di sé, delle proprie attitudini e dei propri stili di apprendimento",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "CON|003|3|1",
    "l": "Attività orientative trasversali integrate nelle discipline (orientamento formativo, non solo informativo)",
+   "lista": true,
    "tipo": "C"
   },
   {
@@ -308,6 +313,7 @@
   {
    "k": "CON|003|11|1",
    "l": "Percorsi di educazione alla scelta e al progetto di vita",
+   "lista": true,
    "tipo": "C"
   },
   {
@@ -343,6 +349,7 @@
   {
    "k": "CON|004|5|1",
    "l": "Laboratori/mini-stage per gli studenti delle classi terminali del ciclo precedente",
+   "lista": true,
    "tipo": "C"
   },
   {
@@ -413,6 +420,7 @@
   {
    "k": "CON|005|11|1",
    "l": "Attività con il mondo delle professioni, delle filiere produttive e formative",
+   "lista": true,
    "tipo": "C"
   },
   {
@@ -443,6 +451,7 @@
   {
    "k": "CON|005|17|1",
    "l": "Orientamento specifico per studenti con disabilità (progetto di vita, raccordo con i servizi, L. 68/1999)",
+   "lista": true,
    "tipo": "C"
   },
   {
