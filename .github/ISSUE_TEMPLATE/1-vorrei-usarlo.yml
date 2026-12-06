@@ -1,0 +1,45 @@
+name: Vorrei usarlo nella mia scuola / I'd like to use it at my school
+description: Ci aiuta a decidere cosa preparare per primo. Nessun nome, nessun codice. / Helps decide what to prepare first. No names, no codes.
+title: "[Scuola] "
+labels: [scuola]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > [!WARNING]
+        > **Non scrivere** il nome della scuola, il codice meccanografico, nomi di persone o testi del PTOF: questa pagina è pubblica.
+        > **Don't write** the school's name, its codice meccanografico, people's names or PTOF texts: this page is public.
+  - type: dropdown
+    id: ordine
+    attributes:
+      label: Tipo di scuola / Kind of school
+      options:
+        - Istituto comprensivo
+        - Circolo didattico (infanzia e primaria)
+        - Scuola secondaria di primo grado
+        - Scuola secondaria di secondo grado
+        - Altro / Other
+    validations:
+      required: true
+  - type: dropdown
+    id: quando
+    attributes:
+      label: Per quale aggiornamento del PTOF? / For which PTOF update?
+      options:
+        - 2026/27
+        - 2027/28
+        - Il prossimo triennio / The next three-year plan
+    validations:
+      required: true
+  - type: textarea
+    id: serve
+    attributes:
+      label: Cosa ti servirebbe di più / What would help most
+      description: Le parti del PTOF che costano più tempo, a parole tue. / The parts of the PTOF that take most time, in your words.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Dati della scuola / School data
+      options:
+        - label: Non ho scritto nomi, codici né testi della scuola. / I wrote no names, codes or texts of the school.
+          required: true

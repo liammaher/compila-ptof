@@ -9,6 +9,9 @@ map of the portal.
 *Strumenti per compilare il PTOF di una scuola sul portale SIDI dal browser integrato di Claude.
 Non è un prodotto del Ministero dell'Istruzione e del Merito né è collegato ad esso.*
 
+The landing page, in Italian and English: [site/index.html](site/index.html) (not published yet).
+Before using it, read [responsible use](docs/responsible-use.md).
+
 ## Status
 
 Step 1 of 3: the engine. It is **not usable end to end yet**:
@@ -55,6 +58,12 @@ The engine was built and tested on one school's PTOF 2025-2028 (update 2026/27),
 (`~/.config/compila-ptof/private-terms.txt` or `$PTOF_PRIVATE_TERMS`): names, codes, anything that
 must never be committed.
 
+## Contributing, security, notices
+
+[CONTRIBUTING.md](CONTRIBUTING.md) (no school's data, ever; never test on a real school's plan),
+[SECURITY.md](SECURITY.md) (report privately), [NOTICE.md](NOTICE.md) (not official; where the map
+comes from).
+
 ## Licence
 
-Not chosen yet.
+MIT, see [LICENSE](LICENSE).
