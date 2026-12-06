@@ -31,5 +31,9 @@
     stato, poi: poi[stato], url: u.split(/[?#]/)[0], titolo: document.title.slice(0, 80),
     sidi: !!window.SIDI, copie: { sidiJs: !!sessionStorage.sidiJs, crawlJs: !!sessionStorage.sidiCrawlJs },
     catalogo: Object.keys(localStorage).filter((k) => k.startsWith('catalogo:')).length,
+    contesti: stato === 'scelta-contesto'
+      ? [...document.querySelectorAll('#sceltaContestoMA select[name=currentContesto] option')]
+        .filter((o) => o.value).map((o) => ({ codice: o.value, nome: o.textContent.replace(/\s+/g, ' ').trim() }))
+      : undefined,
   };
 })();

@@ -242,7 +242,7 @@
     }
     if (form.id === 'sceltaContestoMA') {
       const sel = form.querySelector('select[name=currentContesto]');
-      return sel && sel.value === S.SCUOLA ? '' : 'Scelta contesto only for ' + S.SCUOLA;
+      return S.SCUOLA && sel && sel.value === S.SCUOLA ? '' : 'Scelta contesto only for the school set (' + (S.SCUOLA || 'none') + ')';
     }
     if (!form.id && /^\/PTOF\/[a-z-]+\/dettaglio\//.test(action) && !BAD_PATH.test(action)
       && [...form.elements].every((e) => e.type === 'hidden')) return '';
@@ -345,9 +345,9 @@
   };
   // </solo-mappa>
   S.scegli = () => {
-    if (!S.SCUOLA) return 'no school set: SIDI.scuola("<codice meccanografico>") first';
     const form = document.querySelector('#sceltaContestoMA');
     if (!form) return 'not on Scelta contesto: ' + location.pathname;
+    if (!S.SCUOLA) return 'no school set: run the loader (sidi_paste.py --carica)';
     const sel = form.querySelector('select[name=currentContesto]');
     if (![...sel.options].some((o) => o.value === S.SCUOLA)) return S.SCUOLA + ' is not in the list';
     sel.value = S.SCUOLA;
@@ -468,11 +468,11 @@
       ripetibile: v.ripetibile, avviso: avviso ? t(avviso.textContent) : '',
       aggiungi: a.querySelector('.apri-attivita[data-attivita="0"]') ? S.attivitaUrl(v.k, 0) : '' };
   });
-  S.confronta = () => {
+  S.confronta = (stato) => {
     const vv = S.voci();
     if (!vv.length) return 'no checklist on this page';
     const grp = vv[0].k.split('|')[0];
-    const prima = S.STATO_5DIC[grp];
+    const prima = (stato || S.STATO_5DIC)[grp];
     if (!prima) return 'no snapshot for ' + grp;
     const ora = vv.filter((v) => v.ticked).map((v) => v.k.replace(/\|1$/, '').replace(grp + '|', ''));
     return { gruppo: grp, voci: vv.length + (vv.length !== prima.voci ? ' (were ' + prima.voci + ')' : ''),

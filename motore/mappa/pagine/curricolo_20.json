@@ -104,21 +104,29 @@
   {
    "k": "PRT|001|1|1",
    "l": "Agenda SUD/NORD",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "PRT|001|2|1",
    "l": "Piano estate",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "PRT|001|3|1",
    "l": "Progetti regionali",
+   "lista": true,
    "tipo": "C"
   },
   {
    "k": "PRT|001|99|1",
    "l": "Altro",
+   "lista": true,
+   "max": {
+    "alt": 1000
+   },
+   "ripetibile": true,
    "tipo": "C"
   }
  ]
