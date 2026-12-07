@@ -77,6 +77,30 @@ class Crawl(unittest.TestCase):
         html = (HERE / "bench" / "pagina.html").read_text()
         self.assertEqual(catalogo.allegati_html(html), ["Piano di prova.pdf", ""])
 
+    def test_rav_pairs_read_outside_the_fingerprint(self):
+        """«Priorità desunte dal RAV»: each pair's hidden texts, number, area code and year (its div's
+        class), for rav_sintesi.py; the school's data, so neither fingerprint moves."""
+        self.assertNotIn("coppie", self.rec)   # a page with none: no key
+        self.page.evaluate("""() => {
+          const m = document.querySelector('form') || document.body;
+          for (const [a, n, p, t] of [[21, 101, 'Migliorare gli esiti.', 'Ridurre i voti bassi.'], [25, 103, 'Il clima.', '']]) {
+            const d = document.createElement('div');
+            d.className = 'row divCoppia 202627 ' + a; d.id = 'coppiaPT-' + a + '-' + n;
+            d.innerHTML = '<input type="hidden" name="textAreaPriorita-' + a + '-' + n + '">' +
+              (t ? '<input type="hidden" name="textAreaTraguardi-' + a + '-' + n + '">' : '');
+            m.appendChild(d);
+            d.querySelector('[name^=textAreaPriorita]').value = p;
+            if (t) d.querySelector('[name^=textAreaTraguardi]').value = t;
+          }
+        }""")
+        self.page.evaluate("SIDI.crawl('bench/coppie')")
+        rec = self.page.evaluate("SIDI.catalogo('bench/coppie')")
+        self.assertEqual(rec["coppie"], [
+            {"area": 21, "n": 101, "anno": "202627", "priorita": "Migliorare gli esiti.", "traguardo": "Ridurre i voti bassi."},
+            {"area": 25, "n": 103, "anno": "202627", "priorita": "Il clima.", "traguardo": ""}])
+        self.assertEqual(catalogo.impronte(rec), catalogo.impronte(self.rec))   # the same page before the pairs
+        self.assertEqual(rec["campi"], self.rec["campi"])
+
     def test_header_never_read(self):
         self.assertNotIn("UTENTE DI PROVA", json.dumps(self.rec))
 
