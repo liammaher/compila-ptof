@@ -211,8 +211,11 @@
    ]
   },
   {
+   "blk": ".dettaglio-classe-concorso-modal-body",
+   "g": "Modalità di utilizzo organico dell'autonomia",
+   "js": true,
    "k": "select",
-   "l": "(dato della scuola)",
+   "l": "Attività realizzata",
    "n": "cdcSel"
   },
   {
@@ -318,6 +321,15 @@
     "Scuola secondaria di primo grado",
     "Scuola secondaria di secondo grado"
    ],
+   "req": true
+  },
+  {
+   "blk": ".dettaglio-classe-concorso-modal-body",
+   "g": "Impiegato in attività di",
+   "js": true,
+   "k": "select",
+   "l": "Classe di concorso",
+   "n": "cdcSel",
    "req": true
   },
   {

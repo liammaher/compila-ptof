@@ -61,10 +61,6 @@ DATI = {"retiCollegate", "percorsiCollegati", "pubblicato", "flgPubGrfStuInd", "
         "cdcSel", "risorseMateriali[].listaAttrezzature[].flagHasScuola", "listaAree[].obiettiviRav[].flgChecked"}
 
 
-# Grid choices whose rows (`righe`, the row's text: crawl.js riga) are the school's own records: its
-# RAV pairs on a PdM percorso and an ampliamento initiative, its PNRR projects, its funzionigramma.
-# Their rows are state; every other grid's rows (Spazi e infrastrutture's voci, the obiettivi
-# formativi, the STEM metodologie) are the Ministry's form, structure like a label.
 RIGHE_DATI = {"listaAreePriorita[].prioritaRows[].flagHasPercorso", "prioritaStrategiche.aree[].rows[].checked",
               "lineeInvestimento[].listaProgetti[].flagHasScuola", "attivitaList[].checked", "periodo[].checked"}
 

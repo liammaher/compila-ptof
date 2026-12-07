@@ -55,8 +55,11 @@
  ],
  "campi": [
   {
+   "blk": ".dettaglio-responsabile-ufficio-modal-body",
+   "g": "Organizzazione Uffici amministrativi",
+   "js": true,
    "k": "select",
-   "l": "(dato della scuola)",
+   "l": "Accedi",
    "n": "selectedVal"
   },
   {
@@ -75,6 +78,15 @@
    "k": "textarea",
    "l": "Accedi",
    "n": "downBox"
+  },
+  {
+   "blk": ".dettaglio-responsabile-ufficio-modal-body",
+   "g": "* Funzioni",
+   "js": true,
+   "k": "select",
+   "l": "Responsabile/Ufficio",
+   "n": "selectedVal",
+   "req": true
   },
   {
    "blk": ".dettaglio-responsabile-ufficio-modal-body",
@@ -103,6 +115,15 @@
    "l": "Accedi",
    "max": 256,
    "n": "downBox"
+  },
+  {
+   "blk": ".dettaglio-servizio-offerto-modal-body",
+   "g": "Link eventuale al servizio",
+   "js": true,
+   "k": "select",
+   "l": "Servizio offerto",
+   "n": "selectedVal",
+   "req": true
   },
   {
    "blk": ".dettaglio-servizio-offerto-modal-body",

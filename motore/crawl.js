@@ -233,6 +233,17 @@
         });
         return out.length ? out : undefined;
       })(),
+      coppie: (() => {
+        const out = [...document.querySelectorAll('input[type=hidden][name^="textAreaPriorita-"]')].map((el) => {
+          const m = /^textAreaPriorita-(\d+)-(\d+)$/.exec(el.name);
+          if (!m) return null;
+          const t = document.getElementsByName('textAreaTraguardi-' + m[1] + '-' + m[2])[0];
+          const d = el.closest('.divCoppia');
+          const anno = ((d ? d.className : '').match(/\b(\d{6})\b/) || [])[1] || '';
+          return { area: +m[1], n: +m[2], anno, priorita: el.value, traguardo: t ? t.value : '' };
+        }).filter(Boolean);
+        return out.length ? out : undefined;
+      })(),
       titolo: ([...r.querySelectorAll('h1, h2, h3, h4, .titolo-sezione, .panel-title')]
         .filter((h) => !h.closest(OUT)).map((h) => testo(h)).find((x) => x && !/^SIDI PTOF\b/.test(x)) || '').slice(0, 120),
       fp: fnv(struttura), statoFp: fnv(stato),
